@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KKM T&CM Formulary Malaysia | Official Herbal Database</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+            background: #f4fbf0;
+            padding: 1.5rem;
+            color: #1a3a1a;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f6422, #468a3b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: #e2f0da;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            color: #2a642a;
+        }
+
+        .moh-ref {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .load-btn-container {
+            margin: 1.2rem 0 0.5rem;
+        }
+
+        .btn-primary-load {
+            background: #2c762f;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+            border: 1px solid #1f5a1f;
+        }
+
+        .btn-primary-load:hover {
+            background: #1d5b1f;
+            transform: scale(1.02);
+        }
+
+        /* CSV import panel */
+        .csv-panel {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #cbe2bf;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .csv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .csv-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2b5e2b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .csv-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            background: #eef4e9;
+            border: 1px solid #bfd9b2;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #2b572b;
+            transition: 0.15s;
+        }
+
+        .btn-sm.primary {
+            background: #2c762f;
+            border-color: #2c762f;
+            color: white;
+        }
+
+        .btn-sm.primary:hover {
+            background: #1d5b1f;
+        }
+
+        .btn-sm:hover {
+            background: #e2ecd9;
+        }
+
+        textarea {
+            width: 100%;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 0.75rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            border: 1px solid #d0e2c4;
+            background: #fefef8;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        .csv-status {
+            font-size: 0.7rem;
+            color: #5f7a53;
+            margin-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* search panel */
+        .search-panel {
+            background: rgba(255, 255, 248, 0.96);
+            border-radius: 1.8rem;
+            padding: 0.9rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #dcf0ce;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .search-box {
+            flex: 4;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            flex: 3;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid #cde0c2;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            background: white;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #3f9e40;
+            box-shadow: 0 0 0 3px #c3e2b5;
+        }
+
+        .search-box button, .clear-search {
+            background: #2c762f;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .clear-search {
+            background: #7c9172;
+        }
+
+        .clear-search:hover {
+            background: #5b704f;
+        }
+
+        .stats {
+            background: #eaf4e4;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #2f6b2f;
+        }
+
+        /* table wrapper */
+        .table-wrapper {
+            background: white;
+            border-radius: 1.5rem;
+            border: 1px solid #e2f0d6;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        th {
+            background: #ecf5e6;
+            padding: 0.9rem 0.8rem;
+            text-align: left;
+            font-weight: 700;
+            color: #1e4a20;
+            border-bottom: 2px solid #d0e4c2;
+        }
+
+        td {
+            padding: 0.75rem 0.8rem;
+            border-bottom: 1px solid #eaf1e2;
+            vertical-align: top;
+            line-height: 1.4;
+        }
+
+        tr:hover td {
+            background-color: #fafff1;
+        }
+
+        .highlight {
+            background-color: #f9ef9c;
+            font-weight: 500;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 2.5rem;
+            color: #8a9c7a;
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6e8762;
+            border-top: 1px solid #ddecd1;
+            padding-top: 1rem;
+        }
+
+        .sample-csv {
+            font-size: 0.7rem;
+            background: #f3f7ef;
+            padding: 6px 10px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 1rem; }
+            th, td { font-size: 0.7rem; padding: 0.5rem; }
+        }
+        .success-badge {
+            background: #2c762f20;
+            color: #1f5a1f;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🌿 FORMULARI T&CM MALAYSIA</h1>
+        <div class="badge">Berdasarkan Pekeliling KPK Bil. 2/2026 Kementerian Kesihatan Malaysia</div>
+        <div class="load-btn-container">
+            <button id="loadSampleBtn" class="btn-primary-load"> ▶️ AKTIFKAN PANGKALAN DATA (KKM T&CM 2025)</button>
+            <span class="success-badge" id="dbStatusIndicator">⚡ PANGKALAN DATA BELUM DIAKTIFKAN</span>
+        </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-panel">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔎 Cari nama herba, tindakan, indikasi, kontraindikasi... contoh: 'Bai He' atau 'kidney yang'">
+            <button id="searchBtn">Cari</button>
+            <button id="clearBtn" class="clear-search">Kosongkan</button>
+        </div>
+        <div class="stats" id="resultCount">📋 Rekod: 0</div>
+    </div>
+
+    <!-- TABLE DISPLAY -->
+    <div class="table-wrapper">
+        <table id="mainTable">
+            <thead>
+                <tr><th>Herba
+'s name</th><th>Actions</th><th>Indication</th><th>Dosage (g)</th><th>Contraindication</th></tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr><td colspan="5" class="no-data">🌱 Sila klik butang hijau "AKTIFKAN PANGKALAN DATA" untuk memulakan.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <footer>⚕️ Berdasarkan KKM T&CM Formulary 2025</footer><br>
+
+    <!-- IMPORT CSV PANEL (untuk advanced user) -->
+    <div class="csv-panel">
+        <div class="csv-header">
+            <h3>📋 <span>📂 Kemaskini Senarai Herba (CSV)</span></h3>
+            <div class="csv-actions">
+                <button id="applyCsvBtn" class="btn-sm primary">✅ Guna CSV ini</button>
+                <button id="resetDefaultBtn" class="btn-sm">⟳ Reset ke data asal</button>
+            </div>
+        </div>
+        <textarea id="csvTextArea" rows="2" placeholder="Tampal data di sini... Format: name,actions,indication,dosage,contraindication&#10;Contoh:&#10;Ba Ji Tian,Tonify kidney yang...,Deficiency of kidney yang...,3-15g,Heat signs..."></textarea>
+        <div class="csv-status">
+            <span>💡 <strong>Tampal dari fail CSV (header mesti ada: name,actions,indication,dosage,contraindication)</strong></span>
+            <span class="sample-csv">📌 Format wajib: 5 kolum</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ------------------------- GLOBAL STATE -------------------------
+    let currentHerbData = [];      // array of objects
+    let currentSearchTerm = "";
+
+    // ------------------------- HELPER: CSV PARSER (supports quotes, commas, newlines) -------------------------
+    function parseCSVtoArray(csvString) {
+        const lines = [];
+        let buffer = '';
+        let inQuote = false;
+        for (let i = 0; i < csvString.length; i++) {
+            const ch = csvString[i];
+            if (ch === '"') {
+                inQuote = !inQuote;
+                buffer += ch;
+            } else if (ch === '\n' && !inQuote) {
+                lines.push(buffer);
+                buffer = '';
+            } else {
+                buffer += ch;
+            }
+        }
+        if (buffer) lines.push(buffer);
+        
+        const resultRows = [];
+        for (let line of lines) {
+            if (line.trim() === "") continue;
+            const row = [];
+            let current = '';
+            let quote = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (quote && line[i+1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        quote = !quote;
+                    }
+                } else if (ch === ',' && !quote) {
+                    row.push(current.trim());
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            row.push(current.trim());
+            // Bersihkan petikan berganda
+            for (let i = 0; i < row.length; i++) {
+                let val = row[i];
+                if (val.startsWith('"') && val.endsWith('"')) {
+                    val = val.slice(1, -1);
+                    val = val.replace(/""/g, '"');
+                }
+                row[i] = val;
+            }
+            if (row.length >= 5) resultRows.push(row.slice(0,5));
+            else if (row.length === 4) resultRows.push([...row, ""]);
+            else if (row.length > 0) resultRows.push(row);
+        }
+        return resultRows;
+    }
+
+    // Convert CSV rows (header + data) ke array objek
+    function loadFromCsvRows(rows) {
+        if (!rows || rows.length < 2) return [];
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        const nameIdx = headers.findIndex(h => h.includes('name') || h === 'medicine' || h === 'herb');
+        const actionsIdx = headers.findIndex(h => h.includes('action'));
+        const indicationIdx = headers.findIndex(h => h.includes('indication'));
+        const dosageIdx = headers.findIndex(h => h.includes('dosage'));
+        const contraindicationIdx = headers.findIndex(h => h.includes('contraindication'));
+        
+        // jika header tak standard, guna positional 0,1,2,3,4
+        const useDefault = (nameIdx === -1 || actionsIdx === -1 || indicationIdx === -1);
+        const data = [];
+        for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            if (row.length < 2) continue;
+            let name, actions, indication, dosage, contraindication;
+            if (useDefault) {
+                name = row[0] ? row[0].trim() : "";
+                actions = row[1] ? row[1].trim() : "";
+                indication = row[2] ? row[2].trim() : "";
+                dosage = row[3] ? row[3].trim() : "";
+                contraindication = row[4] ? row[4].trim() : (row[5] ? row[5].trim() : "");
+            } else {
+                name = row[nameIdx] ? row[nameIdx].trim() : "";
+                actions = row[actionsIdx] ? row[actionsIdx].trim() : "";
+                indication = row[indicationIdx] ? row[indicationIdx].trim() : "";
+                dosage = (dosageIdx >=0 && row[dosageIdx]) ? row[dosageIdx].trim() : "";
+                contraindication = (contraindicationIdx >=0 && row[contraindicationIdx]) ? row[contraindicationIdx].trim() : "";
+            }
+            if (name !== "") {
+                data.push({ name, actions, indication, dosage, contraindication });
+            }
+        }
+        return data;
+    }
+
+    // Fungsi highlight untuk carian
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderTable(filteredData, searchTerm) {
+        const tbody = document.getElementById("tableBody");
+        if (!tbody) return;
+        const term = searchTerm.trim().toLowerCase();
+        if (!filteredData || filteredData.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="no-data">🌿 Tiada rekod ditemui untuk "${escapeHtml(searchTerm)}"</td></tr>`;
+            document.getElementById("resultCount").innerHTML = `📋 Jumlah rekod: 0`;
+            return;
+        }
+        
+        function highlight(text) {
+            if (!term || term === "") return escapeHtml(text);
+            const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return escapeHtml(text).replace(regex, `<span class="highlight">$1</span>`);
+        }
+        
+        const rowsHtml = filteredData.map(item => `
+            <tr>
+                <td><strong>${highlight(item.name)}</strong></td>
+                <td>${highlight(item.actions)}</td>
+                <td>${highlight(item.indication)}</td>
+                <td>${highlight(item.dosage)}</td>
+                <td>${highlight(item.contraindication)}</td>
+            </tr>
+        `).join('');
+        tbody.innerHTML = rowsHtml;
+        document.getElementById("resultCount").innerHTML = `📋 Jumlah rekod: ${filteredData.length}`;
+    }
+    
+    function performSearch() {
+        const searchInput = document.getElementById("searchInput");
+        let searchTerm = searchInput.value;
+        currentSearchTerm = searchTerm;
+        if (!currentHerbData.length) {
+            renderTable([], "");
+            return;
+        }
+        const termLower = searchTerm.trim().toLowerCase();
+        if (termLower === "") {
+            renderTable(currentHerbData, "");
+            return;
+        }
+        const filtered = currentHerbData.filter(herb => 
+            herb.name.toLowerCase().includes(termLower) ||
+            herb.actions.toLowerCase().includes(termLower) ||
+            herb.indication.toLowerCase().includes(termLower) ||
+            herb.dosage.toLowerCase().includes(termLower) ||
+            herb.contraindication.toLowerCase().includes(termLower)
+        );
+        renderTable(filtered, searchTerm);
+    }
+    
+    // Muat dari textarea CSV
+    function loadFromTextareaAndRender() {
+        const rawCsv = document.getElementById("csvTextArea").value;
+        if (!rawCsv.trim()) {
+            alert("Sila paste kandungan CSV terlebih dahulu.");
+            return false;
+        }
+        const rows = parseCSVtoArray(rawCsv);
+        if (rows.length < 2) {
+            alert("CSV tidak sah: pastikan ada baris header dan sekurang-kurangnya satu data herba.");
+            return false;
+        }
+        const newData = loadFromCsvRows(rows);
+        if (newData.length === 0) {
+            alert("Tiada data tervalidasi. Pastikan kolum nama wujud dan tidak kosong.");
+            return false;
+        }
+        currentHerbData = newData;
+        document.getElementById("searchInput").value = "";
+        currentSearchTerm = "";
+        renderTable(currentHerbData, "");
+        document.getElementById("dbStatusIndicator").innerHTML = "✅ Database diaktifkan";
+        setTimeout(() => {
+            document.getElementById("dbStatusIndicator").innerHTML = "📚 dataset aktif";
+        }, 2000);
+        return true;
+    }
+    
+    // Reset ke data asal (tapi kami akan set dengan dataset penuh dahulu melalui loadSampleCsv)
+    function resetToSamplePlaceholder() {
+        // ke data rujukan ringkas (bukan penuh) tapi kita panggil loadSampleCsv utk konsisten
+        if(confirm("Reset ke data KKM rasmi? Semua perubahan akan hilang.")) {
+            loadSampleCsv();
+        }
+    }
+    
+    // DATASET LENGKAP dari KKM T&CM 2025 (lebih 150+ herba)
+    function loadSampleCsv() {
+        // Full official dataset from kkmtcm2025 - terperinci
+        const fullDatasetCsv = `name,actions,indication,dosage,contraindication
+Ba Ji Tian,"Tonify kidney yang, strengthen tendons and bones, dispel wind-damp","Deficiency of kidney yang, wind-damp arthralgia",3-15g,"Heat signs caused by yin deficiency or damp heat patterns; difficulty urinating. should not be used in conjunction with Dan Shen."
+Bai He,"Moisten lung to suppress cough, clear heart to tranquillise.","Lung yin deficiency syndrome, Heat yin deficiency syndrome",6-12g,"Wind-cold conditions when there is phlegm, or when there is spleen deficiency with diarrhoea."
+Bai Hua She She Cao,"Clear heat and remove toxicity, excrete dampness and relieve struguria","Sores and abscess, swollen and sore throat, venomous snake bite, heat stranguria with painful urination.",15-60g,-
+Bai Jiang Cao,"Clear heat and remove toxicity, activate blood and alleviate pain","1. Sores and abscess due to heat- toxicity; 2. Abdominal pain due to stasis",3-15g,"Diarrhoea, lack of appetite or digestive weakness associated with spleen and stomach Deficiency"
+Bai Mao Gen,"Cool blood and stop bleeding, clear heat and induce diuresis","1. Bleeding caused by blood heat; 2. Oedema, heat stranguria dan jaundice.",9-30g,Cold associated with Spleen Deficiency.
+Bai Shao/Bai Shao Yao,"Tonify blood, astringe yin to check sweating, emolliate liver to alleviate pain, calm and suppress liver yang.","1. Blood deficiency syndrome; 2. Sweating due to deficiency; 3. Hypochondriac pain, abdominal pain and muscular contracture pain of four limbs; 4. Syndrome of hyperactivity of liver yang.",6-15g,"Diarrhoea, spleen and stomach deficiency."
+Bai Xian Pi,"Clear heat and dry dampness, purge fire and detoxicate, dispel wind and relieve itching.","Jaundice, stranguria syndrome, itching and swollen vulva; eczema, damp sores, and swelling and sores due to heat toxin; dermal pruritis, damp heat arthralgia",5-15g,"Cold, deficient qi with cold in the abdomen."
+Bai Zhi,"Expel wind and release exterior, alleviate pain, relieve stuffy nose, dry dampness and stop leucorrhoea.","1. Wind- cold external syndrome; 2. Pain syndromes such as headache, toothache, arthralgia and so on; 3. Stuffy and running nose; 4. Morbid leucorrhoea",3-11.5g,Yin or blood deficiency
+Bai Zhu,"Tonify spleen qi, dry dampness, induce diuresis, arrest sweating and prevent abortion","1. Spleen qi deficiency syndrome; 2. Syndrome of spontaneous sweating due to qi deficiency; 3. Threatened abortion, vomiting with poor appetite in pregnancy due to spleen deficiency",6-15g,"Yin deficiency with heat signs or with extreme thirst."
+Ban Lan Gen,"Clear heat and remove toxicity, cool blood, alleviate sore throat","1. Warm disease and external contraction of wind-heat; 2. Swollen and sore throat",9-15g,Deficient or without true Fire toxicity.
+Ban Zhi Lian,"Clear heat and remove toxicity; activate blood and resolve stasis; induce diuresis and alleviate oedema","1. Abscess and sores; 2. Swollen and sore throat; 3. Bleeding due to blood heat, hepatitis, nephritis",15-30g,"Pregnancy, blood deficiency."
+Bo He,"Disperse wind- heat, clear head and eyes, soothe the throat, outthrust rashes.","Wind- heat exterior syndrome or warm disease at the defense system, dizziness and headache, blood- shot eyes with more tears, sore and itching throats, pruritus, unsmooth eruption of measles at the early stage",3-10g,"Nursing mothers (may slow lactation)."
+Bo Zi Ren,"Calm the mind, moisten the intestine and relax the bowel, antidiuretics.","Syndrome of unsteadiness of heart- mind, constipation caused by intestinal dryness.",3-12g,-
+Bu Gu Zhi,"Warm kidney and tonify yang, secure essence and reduce urination, and warm spleen to check diarrhoea, relieve dyspnea.","1. Seminal emission, spermatorrhoea, enuresis and frequent urination due to deficiency of kidney yang; 2. Impotence due to kidney yang deficiency, cold- pain in lumbar and knees; 3. Diarrhoea before dawn due to deficiency of spleen and kidney yang; 4. Dyspnoea of deficiency type due to failure of kidney to receive qi.",5-12g,"Deficiency of yin when there are heat signs."
+Cang Er Zi,"Disperse win- cold, relieve nasal obstruction and stop pain","1. Win- cold exterior syndrome; 2. Nasal stuffiness and discharge.",3-12g,"Blood or yin deficiency, headache due to blood deficiency."
+Cang Zhu,"Dry dampness and invigorate spleen, dispel wind- dampness, release exterior.","1. Syndrome of damp obstruction of middle energizer; 2. Wind- damp arthralgia; 3. Exterior syndrome of wind- cold type complicated with dampness.",3-9g,"Qi deficiency or yin deficiency with heat."
+Chai Hu,"Release exterior and cure fever, soothe liver and release liver depression, ascend yang qi.","1. External pathogens attack with exterior symptoms and alternating chills and fever due to Shaoyang syndrome; 2. Liver depression with qi stagnation; 3. Syndrome of sinking of middle qi.",3-10g,"Yin Deficiency or extreme headaches or eye diseases such as conjunctivitis when caused by liver fire."
+Che Qian Zi,"Induce diuresis to relieve stranguria, drain dampness to check diarrhoea, clear Liver- Fire to improve vision and clear Lung Heat and resolve phlegm.","1. Stranguria and oedema; 2. Diarrhoea; 3. Blood- shot eye with swelling and pain, dim vision; 4. Cough due to phlegm- heat",5-15g,-
+Chen Pi,"Promote flow of qi, arrest vomiting, dry dampness and resolve phlegm","1. Syndrome of liver depression and qi stagnation; 2. Abdominal pain due to qi stagnation or food retention; 3. Abdominal pain and mass.",3-11.5g,"Cough with yin or qi deficiency (dry cough or coughing blood), sticky yellow phlegm."
+Chi Shao,"Clear heat and cool blood, activate blood and resolve stasis, clear liver fire","1. Heat entering nutrient-blood in warm diseases; 2. Syndrome of blood stasis; 3. Blood-shot eyes with swelling and pain",3-12g,Blood Deficiency
+Chi Xiao Dou,"Induce diuresis and alleviate oedema, remove toxin and drain pus, excrete dampness and alleviate jaundice.","1. Oedema; 2. Downward flow of damp turbidity to the foot; 3. Stranguria; 4. Dysentery; 5. Carbuncle; 6. Abscess and swelling; 7. Jaundice",9-30g,-
+Chuan Bei Mu,"Clear and resolve heat- phlegm, moisten and resolve dry- phlegm, stop cough, dissipate nodulation and resolve swelling.","1. Dry cough due to lung heat; 2. Scrofula, swollen abscess, acute mastitis, lung abscess.",3-10g,"Cold- Damp Phlegm conditions. Incompatible with Wu Tou (Aconitum sp.)"
+Chuan Lian Zi,"Move Qi and alleviate pain, expel ascaris; kill worms and relieve itch for external use.","1. Pain due to qi stagnation; 2. Ascariasis with abdominal pain.",4.5-11.5g,Cold deficiency of the stomach and spleen.
+Chuan Xiong,"Activate blood circulation and move qi, expel wind and alleviate pain.","1. Pain due to blood stasis and qi stagnation; 2. Headache, wind- damp arthralgia.",3-10g,"Headache due to deficiency of yin or from raising liver yang, abnormal bleeding; pregnancy."
+Da Fu Pi,"Move qi and remove stagnation, induce diuresis and alleviate oedema.","1. Distention and fullness in stomach and abdominal; 2. Belching and acid regurgitation; 3. Constipation or diarrhoea with difficulty due to qi stagnation of spleen and stomach; 4. Oedema and weak foot.",4.5-11.5g,Weak with qi deficiency
+Da Huang,"Remove accumulation with purgative, clear heat and purge fire, cool blood and stop bleeding, remove toxicity, activate blood and dispel stasis, clear heat and resolve dampness.","1. Constipation, accumulation in the stomach and intestines; 2. Excess fireheat syndrome, blood heat syndrome manifested as hematemesis and epistaxis; 3. Sores and abscess due to heat- toxin, burn due to hot liquid or fire; 4. Stagnant Blood syndrome.",0.2-15g,"Pregnancy, menstruation or lactation."
+Da Zao,"Tonify qi, tonify spleen, nourish blood and induce tranquillisation","1. Spleen qi deficiency syndromes; 2. Restlessness and insomnia due to heart deficiency; 3. Blood deficiency syndromes.",6-30g,"Conditions of dampness, food stagnation, intestinal parasites and dental diseases."
+Dan Shen,"Activate blood and remove stasis, cool Blood and remove abscess, relieve restlessness and induce tranquillisation","1. Blood stasis; 2. Sores, abscesses, carbuncles and swellings; 3. Restlessness and insomnia.",5-15g,"Do not use if there is no blood stasis. Contraindicated to Li Lu."
+Dang Gui,"Tonify blood, activate blood, alleviate pain, regulate menstruation, and moisten intestines.","1. Insufficiency of blood; 2. Pain syndromes due to blood deficiency, blood stasis, and congealing cold; 3. Irregular menstruation, amenorrhea, and dysmenorrhea; 4. Ulcers and sores; 5. Constipation due to intestinal fluid consumption.",5-15g,"Diarrhoea, abdominal distension caused by dampness or those with yin deficiency with heat signs."
+Dang Shen,"Invigorate lung- qi and spleen- qi, nourish blood, and promote the generation of body fluid.","1. Syndrome of lung- spleen qi deficiency; 2. Blood deficiency syndrome or syndrome of both qi and blood deficiency.",9-30g,-
+Di Gu Pi,"Clear deficiency heat, clear lung fire, cool blood.","1. Bone- steaming tidal fever, toothache and diabetes due to yin deficiency; 2. Cough due to lung heat; 3. Bleeding due to blood heat.",9-15g,"This herb should not be used by those with weakness in the spleen or stomach."
+Du Huo,"Dispel wind- damp, alleviate pain, release exterior.","1. Arthralgia due to wind, cold and dampness; 2. Exterior syndrome due to wind- cold with dampness.",3-11.5g,"Yin deficiency with heat signs."
+Du Zhong,"Tonify liver and kidney, strengthen tendons and bones, and prevent abortion.","1. Deficiency of liver and kidney, soreness and pain in lumbar and knees, atrophy- flaccidity and limpness of lower limbs; 2. Threatened abortion, vaginal bleeding during pregnancy, habitual abortion due to liver and kidney deficiency.",6-15g,"Heat signs associated with yin deficiency. Should not be used with Xuan Shen."
+E Zhu,"Break blood and move qi, resolve food stagnation and alleviate pain","1. Mass, amenorrhea and stagnant pain of heart and abdomen; 2. Distension and pain of epigastrium and abdomen caused by food stagnation.",6-9g,"Pregnancy and during menstrual periods."
+Fa Ban Xia,"Dry Dampness and resolve phlegm, check adverse rise of qi and stop vomiting, relieve stuffiness and dissipate nodulation, resolve swelling and alleviate pain externally.","1. Damp- phlegm, cold- phlegm; 2. Nausea, vomiting, hiccup and belching; 3. Epigastric stuffiness, thoracic accumulation, plum- stone syndrome.",3-9g,"Contraindicated to Wu Tou"
+Fang Feng,"Dispel wind and release exterior, expel wind- damp, alleviate pain.","1. Exterior wind- cold, wind- damp and exterior wind- heat syndromes; 2. Rubella and itching; 3. Wind- damp arthralgia and pain.",4.5-11.5g,"Yin deficiency, blood deficiency or heat signs associated with yin deficiency."
+Fo Shou/Fo Shou Gan,"Soothe liver and regulate qi, move qi and regulate middle energizer, dry dampness and resolve dampness.","1. Syndrome of liver depression and qi stagnation; 2. syndrome of qi stagnation of spleen and stomach; 3. Cough with profuse sputum due to phlegm- damp accumulation in lung.",3-10g,-
+Fu Ling,"Induce diuresis and alleviate oedema.","1. Oedema; 2. Dysuria",9-30g,-
+Fu Pen Zi,"Supplements Liver and Kidney, secure essence, reduce urination, assist Yang, improve vision.","1. Seminal emission, spermatorrhoea, enuresis, frequent urination; 2. Liver and kidney deficiency, dim and poor vision.",6-12g,Yin Deficiency patterns
+Fu Shen,"Calm the mind and drain dampness.","Tranquillising medicinal (Heart- nourishing tranquillising medicinal).",9-30g,-
+Fu Xiao Mai,"Strengthen superficies to check sweating, replenish Qi, clear Heat.","1. Spontaneous sweating, night sweat; 2. Bone- steaming tidal fever.",15-30g,-
+Gan Cao,"Tonify qi of heart and spleen, dispel phlegm, relieve cough and dyspnea, relieve spasm and pain, clear heat and relieve toxicity, and harmonise property of medicine.","1. Intermittent or knotted pulse, palpitation due to heart qi deficiency; 2. Spleen deficiency syndromes; 3. Cough and dyspnea; 4. Spasm pain of abdomen and limbs; 5. Sores, ulcers, and swollen pain in throat due to Heat toxin; 6. Harmonizing property of medicine.",2-11.5g,"Excess dampness, nausea or vomiting."
+Gan Jiang,"Warm the middle of dispel cold, restore yang and unblock meridians, warm lung and resolve retained fluid.","1. Spleen- stomach cold syndrome; 2. Yang exhaustion syndrome; 3. Cold- retained fluid accumulation in the lung manifested as cough and dyspnea.",3-10g,"Yin deficiency and heat signs or bleeding associated with hot blood."
+Gao Ben,"Dispel wind- cold, relieve damp and alleviate pain.","1. Common cold due to wind- cold; 2. Exuberant yin with repelled yang; 3. Abdominal pain due to cold accumulation; 4. Difficulty in urination.",3-11.5g,"Yin deficiency with heat signs or blood deficiency."
+Ge Gen,"Release exterior and cure fever, promote eruption, promote the production of fluid and relieve thirst, ascend yang to check diarrhoea.","1. High fever of exterior syndromes; 2. Unsmooth eruption of measles that still at the beginning stage; 3. Thirst due to warm diseases and diabetes; 4. Diarrhoea due to spleen deficiency.",9-15g,"Cold in the stomach and excessive sweating."
+Gou Qi Zi,"Nourish liver and kidney yin, supplement blood and essence, and improve vision.","1. Various essence and blood deficiency syndromes; 2. Blurred vision due to liver and kidney deficiency.",6-15g,"Patterns of heat and excess, spleen deficiency with dampness or loose stools."
+Gu Sui Bu,"Supplement kidney and strengthen bone, promote tissue regeneration, activate blood to relieve pain, continue sinew and bone, hemostatic.","1. Traumatic injuries, injuries of soft tissue and bone, stagnant swelling and pain; 2. Lumbago, weakness of legs, tinnitus, deafness, toothache, long term diarrhea caused by Kidney Deficiency.",3-12g,"Symptoms of yin deficiency or without blood stagnation."
+Gu Ya/Dao Ya,"Promote digestion and stomach meridians entered.","1. Starch food stagnation syndrome; 2. Spleen deficiency syndrome.",9-30g,Stagnation of food.
+Gua Lou/Gua Lou Shi,"Clear heat and resolve phlegm, moisten and resolve dry- phlegm, open chest and dissipate accumulation, moisten intestine and relax bowel.","1. Cough and dyspnoea due to heat- phlegm, cough due to dry- phlegm; 2. Chest impediment, thoracic accumulation; 3. Lung abscess, intestine abscess and acute mastitis; 4. Constipation due to dryness of intestine.",9-15g,"Those with cold and damp especially when there is spleen deficiency."
+Gua Lou Gen/Tian Hua Fen,"Clear heat and purge fire, generate body fluids and quench thirst, moisten dryness and resolve phlegm.","1. Heat syndrome at qi system of warm disease and exterior heat syndrome with irritable thirst; 2. Thirst due to stomach heat and diabetes; 3. Dry cough due to lung heat; 4. Others.",10-15g,"Diarrhoea or when there is no heat."
+Guang Huo Xiang,"Resolve dampness, arrest vomiting, release exterior","1. Syndrome of damp obstruction of middle energizer; 2. Vomiting; 3. The early stage of exterior syndrome of wind- cold type, summer- damp syndrome and damp- warm syndrome.",3-11.5g,Conditions of yin deficiency or heat.
+Gui Zhi,"Induce sweating and release exterior, warm and unblock the meridians, warm and reinforce the yang qi.","1. Wind- cold exterior syndrome; 2. Syndrome of congealing cold with blood stasis, wind- cold arthralgia and other types of interior cold syndrome; 3. Yang deficiency syndromes.",3-10g,"Warm febrile diseases, heat signs."
+Han Lian Cao,"Nourish liver and kidney, cool blood to stop bleeding.","1. Liver and kidney yin deficiency syndromes; 2. Bleeding syndromes.",6-15g,Cold deficiency symptoms associated with the spleen or kidney.
+He Huan Pi,"induce tranquillisation and relieve depression, activate blood and relieve swelling","1. Angry, depression, restlessness, insomnia; 2. Traumatic fracture, stasis and swollen pain; 3. Abscess of lung, sores and abscess.",6-15g,-
+He Shou Wu,"Tonify blood, supplement essence, relieve toxicity, moisten Intestine.","1. Blood and essence deficiency syndrome; 2. Chronic malaria; 3. Ulcers and tuberculosis; 4. Constipation due to intestinal dryness.",3-6g,"Diarrhoea or phlegm conditions associated with spleen deficiency."
+Hong Hua,"Activate blood and dredge meridians, dispel stasis and alleviate pain.","1. Amenorrhaea due to stasis, dysmenorrhea, postpartum abdominal stagnant pain; 2. Mass, stagnant pain of heart and abdomen, traumatic injuries, sore, abscess, swelling and pain.",3-10g,Pregnancy.
+Hong Jing Tian,"Promote qi and activate blood, free pulse to calm panting.","Tonifying and replenishing medicinal",3-6g,-
+Hu Zhang,"Excrete dampness and remove jaundice, clear heat and remove toxicity, resolve blood stasis and stop pain, resolve phlegm and relieve cough.","1. Jaundice of damp- heat type, stranguria; 2. Scald, carbuncle, swelling and sore; 3. Amenorrhaea, dysmenorrhea, mass, trauma and arthralgia of wind- damp type; 4. Cough due to lung heat.",9-20g,-
+Huai Niu Xi,"Activate blood and dredge meridians, tonify liver and kidney, strengthen tendon and bone, promote diuresis and relieve stranguria, conduct fire (blood) to go downward.","1. Amenorrhaea due to stasis, dysmenorrhea, postpartum abdominal pain and traumatic injuries; 2. Aching pain of lower back and knees, atrophy of lower limbs; 3. Stranguria, oedema and dysuria; 4. Headache, vertigo, swollen and painful gum, oral and lingual sore, haemetemesis, epistaxis and so on.",5-15g,-
+Huang Bo,"Clear heat and dry dampness, purge fire and remove toxicity, subdue deficiency heat.","1. Damp- Heat syndromes such as jaundice, dysentery, purge fire and remove toxicity, subdue deficiency heat; 2. Heat- toxin syndrome of abscess and sores; 3. Syndrome of yin deficiency and effluent fire.",3-12g,It is contraindicated for deficiency- cold syndrome.
+Huang Jing,"Nourish yin of lung, spleen and kidney, tonify qi of spleen and lung, and nourish kidney essence.","1. Syndrome of dry cough due to lung deficiency; 2. syndromes of spleen and stomach deficiency; 3. Syndromes of kidney deficiency and essence insufficiency, diabetes.",9-15g,Spleen deficiency with dampness and poor digestion.
+Huang Lian,"Clear heat and dry dampness, purge fire and relieve toxicity.","1. Gastro-intestinal damp-heat syndrome with dysentery and vomiting; 2. Excess heat of heart, stomach and liver meridians; 3. Abscesses, deep-rooted boils and furuncles due to heat toxin or burns.",1.5-11.5g,Deficiency-cold syndrome.
+Huang Qi,"Tonify qi, raise yang, tonify defensive aspect to secure superficial, relieve oedema through diuretic, dispel toxin to promote skin generation, nourish blood.","1. Syndrome of spleen- lung qi deficiency; 2. Syndrome of spontaneous sweating due to qi deficiency; 3. Blood deficiency syndrome, and syndrome of both qi and blood deficiency; 4. Oedema and difficult urination due to qi deficiency; 5. Sores and ulcers difficult in bursting, or incurable after bursting.",9-30g,"Exterior excess with excessive pathogen, internal obstruction, yin deficiency with yang hyperactivity, early stage of sores and ulcers of excessive pathogen."
+Huang Qin,"Clear heat and dry dampness, purge fire and relieve toxicity, cool Blood and stop bleeding.","1. Various damp- heat syndrome such as damp- warm, summer dampness, stranguria syndrome, dysentery, jaundice; 2. Cough due to lung heat, exogenous warm disease in shaoyang; 3. Heat- toxin syndrome; 4. Haemorrhagia due to blood heat.",3-10g,"Deficiency heat in lungs, with coldness in the middle burner with diarrhoea, mothers with restless fetus due to cold conditions."
+Huo Xiang,"Nourish yin to clear lung, resolve phlegm, boost qi.","Dampness- dispelling",4.5-11.5g,Conditions of yin deficiency or heat.
+Ji Xue Teng,"Move blood and nourish blood, relax tendon and activate collateral.","1. Irregular menstruation, dysmenorrhea and amenorrhea; 2. Winddamp arthralgia, numbness of hands and feet, paralysis",9-15g,-
+Jiang Huang,"Activate blood and move qi, dredge meridians and alleviate pain","1. Pain of heart, chest, hypochondria and abdomen due to qi stagnation and blood stasis; 2. Wind- damp arthralgia.",3-10g,"Pregnancy, blood deficiency with signs of stagnation of blood or qi."
+Jie Geng,"Ventilate lung, dispel phlegm, relieve sore throat, expel pus","1. Cough with profuse phlegm, oppression in chest; 2, swollen and painful throat, aphonia; 3. Lung abscess with pymesis.",3-10g,"Blood in the expectoration, tuberculosis"
+Jin Qian Cao,"Excrete Damp to relieve jaundice, induce diuresis to treat stranguria, remove toxicity and relieve swelling.","1. Jaundice; 2. Urolithic stranguria, heat stranguria and gallbladder stone; 3. Canbulnce, swelling, sore and deepprooted boil, snake bite.",15-60g,-
+Jin Yin Hua,"Clear heat and remove toxicity, disperse Wind- Heat, clear Summer- Heat","1. Warm diseases and external contraction of wind- heat; 2. Sores and abscess due to heat- toxicity, swollen and sore throat, dysentery.",6-30g,"Deficiency in the spleen/stomach when there is cold or diarrhoea."
+Jing Jie,"Dispel wind to release exterior, outthrust rashes, eliminates sore.","Exterior syndromes, itching, epistaxis, hematemesis and hematochezia.",3-11.5g,"Should not be taken by those with spontaneous sweating or with liver signs such as headache, especially when there is a deficiency."
+Ju Hua,"Disperse wind- heat, subdue liver yang, and remove liver heat to improve vision, clear lung heat.","1. Wind- heat exterior syndrome and warm diseases at defense system; 2. Liver heat, wind- heat and oculus diseases due to liver deficiency; 3. Liver yang or liver heat flaming up leading to vertigo and headache.",5-12g,"Qi deficiency with diarrhoea and/ or no appetite."
+Ku Shen,"Clear heat and dry dampness, purge fire and remove toxicity, kill parasites and induce diuresis.","1. Various damp- heat syndromes such as dysentery, jaundice, itching vagina with leukorrhagia; 2. Heat- toxin syndrome such as sore, abscess, and sore throat, swollen and painful gum; 3. Scabies and skin itching, trichomonas vaginal itching and leukorrhagia.",4.5-9g,"Weakness and cold in the spleen and stomach."
+Ku Xing Ren,"Relieve cough and dyspnoea, moisten intestines for relaxing bowels","1. Various syndromes of cough and dyspnoea; 2. Intestinal dryness constipation.",3-11.5g,-
+Lai Fu Zi,"Promote digestion and relieve distension, direct qi downward and resolve phlegm.","1. Food stagnation syndrome; 2. Cough and dyspnoea with profuse sputum, oppression in chest and poor appetite.",4.5-12g,"Weak with deficient qi. It is contradicted with Ren Shen."
+Lian Qiao,"Clear heat and remove toxicity, disperse wind- heat, clear heart- heat.","1. Warm diseases and external contraction of wind- heat; 2. Abscess and sores, sore throat, scrofula, and subcutaneous nodule.",6-15g,"Deficiency and cold spleen/ stomach conditions, sores that are already open or caused by yin deficiency."
+Long Dan/Long Dan Cao,"Clear heat and dry dampness, purge fire and remove toxicity.","1. Syndrome of damp- heat in liver, gallbladder and lower energizer; 2. Excess heat of liver and gallbladder and accumulated stomach fire; 3. Abscess and swelling due to heat toxin, sore throat.",3-7.5g,"Diarrhoea caused by spleen/ stomach qi deficiency or by persons without true damp- heat symptoms."
+Lu Lu Tong,"Dispel wind, diuresis, help in menstruation","1. Arthritis; 2. Numbness and cramps; 3. Oedema; 4. Dysmenorrhoea",5-10g,Pregnancy.
+Mai Men Dong/Mai Dong,"Nourish yin of stomach, lung and heart, clear heat of stomach, lung and heart, calm heart and induce tranquillisation.","1. Stomach yin deficiency syndromes; 2. Lung yin deficiency syndromes; 3. Heart yin deficiency syndromes",6-15g,"Weak spleen and stomach with coldness and diarrhoea."
+Mai Ya,"Promote digestion and invigorate spleen, stop lactation, and release distension.","1. Food stagnation syndrome; 2. Terminate lactation, breast distension.",10-15g,"Pregnancy, nursing mothers, those without food stagnation."
+Man Jing Zi,"Disperse wind-heat, relieve pain","1. Wind-heat exterior syndrome; 2. Pain syndromes.",5-12g,"Blood, yin, or stomach deficiency."
+Mo Yao,"Activate Blood and alleviate pain, resolve swelling and promote tissue regeneration.","1. Pain due to qi stagnation and blood stasis; 2. Traumatic injuries, sore, abscess, carbuncle and swelling.",3-5g,Pregnancy
+Mu Dan Pi,"Clear heat and cool blood, activate blood and resolve stasis, reduce deficiency heat.","1. Heat entering nutrient-blood system in warm diseases; 2. Syndrome of blood stasis; 3. Syndrome of deficiency heat",6-12g,"Pregnancy, excessive menstrual flow."
+Niu Bang Zi,"Disperse wind-heat, clear the toxic heat, relieve sore throat, promote eruption.","1. Wind-heat exterior syndrome or warm diseases at the defense system; 2. Heat toxin syndrome such as swollen and painful throat, ulcer and carbuncle, mumps; 3. Unsmooth eruption of measles at the early stage.",6-12g,Diarrhoea
+Nu Zhen Zi,"Nourish Liver and Kidney, improve sight","Syndromes of liver and kidney yin deficiency",6-12g,"Yang deficiency of the spleen with cold and diarrhoea."
+Pei Lan,"Resolve dampness, release exterior.","1. Syndrome of damp obstruction of middle energizer; 2. The early stage of summer- damp syndrome and damp- warm syndrome.",3-10g,Yin deficiency
+Pi Pa Ye,"Clear lung heat and resolve phlegm, stop cough and relieve dyspnea, clear stomach and stop vomiting","1. Cough due to lung heat; 2. Vomiting caused by stomach heat.",6-12g,Cold
+Pu Gong Ying,"Clear heat and remove toxicity, clear heat from liver, stomach and lung, clear heat and remove dampness.","1. Sores and abscess due to heattoxicity; 2. Swollen and sore throat, swelling and pain of gum, red eyes with swelling and pain; 3. All syndromes of damp- heat.",9-15g,-
+Pu Huang,"Hemostatic, dissipate stasis, induce diuresis and relieve strangury.","Bleeding, pain due to blood stasis, blood stranguria and hematuria",5-10g,Pregnancy
+Qing Pi,"Soothe liver and breaks qi, promote digestion and remove food stagnation.","Syndrome of liver depression and qi stagnation, abdominal pain due to qi stagnation or food retention, abdominal pain and mass.",3-10g,-
+Quan Shen,"Clear heat and remove toxicity, reduce swelling, stop bleeding.","Diarrhoea, cough due to lung heat, swelling, mouth ulcer, haemorrhoid, snake bites.",5-10g,-
+Rou Cong Rong,"Tonify kidney yang, supplement essence and blood, moisten intestines to smooth stool.","1. Deficiency of kidney yang, insufficiency of essence and blood; 2. Constipation due to intestinal fluid consumption.",6-12g,"Yin deficiency with heat signs or when there is diarrhoea from either deficient spleen or stomach or pathogenic heat."
+Rou Gui,"Warm and tonify the life gate fire, conduct fire back to its origin, warm the middle and fortify spleen, warm the meridian and dissipate cold to relieve pain.","Yang- deficiency syndrome, all pain syndromes due to congealing cold, congealing cold and blood stasis syndrome.",1-5g,"Syndrome of yin deficiency with fire effulgent, hemorrhage due to blood heat and pregnancy. Incompatible with Chi Shi Zhi."
+Ru Xiang,"Activate blood, move qi and alleviate pain, resolve swelling and promote tissue regeneration.","1. Pain due to qi stagnation and blood stasis; 2. Traumatic injuries, sore, abscess, carbuncle and swelling.",3-6g,"Pregnancy and Spleen Deficiency."
+San Qi,"Resolve blood stasis and stop bleeding, activate blood and alleviate pain","1. Bleeding; 2, Traumatic injury, swelling and pain due to blood stasis.",3-11.5g,Pregnancy
+Sang Bai Pi,"Purge lung to relieve dyspnoea, induce diuresis to alleviate oedema.","1. Cough and dyspnoea due to lung heat; 2. Oedema",6-12g,"Contraindicated for lung cold and wind- cold cough patients."
+Sang Ji Sheng,"Dispel wind- damp, tonify liver and kidney, strengthen tendons and bones, prevent miscarriage.","1. Arthralgia syndrome due to wind- damp; 2. Deficiency of liver and kidney, threatened abortion.",9-15g,-
+Sang Shen/Sang Shen Zi,"Rejuvenate yin and replenishing blood, improve hydration.","1. Dizziness and vertigo; 2. Insomnia; 3. Thirsty; 4. Constipation.",9-15g,Diarrhoea due to spleen deficiency.
+Sang Ye,"Disperse wind- heat, clear lung and moisten dryness, clear liver to improve vision.","Wind- heat exterior syndrome and warm diseases at the defense system, lung heat or dryness- heat cough, oculus diseases, headache and dizziness due to liver heat.",3-12g,"Weakness and cold in the lungs."
+Sha Ren,"Resolve dampness and move qi, warm middle energizer and arrest vomiting, check diarrhoea and prevent abortion.","1. Syndrome of damp obstruction and qi stagnation of spleen and stomach; 2. Vomiting and diarrhoea due to deficiency- cold of spleen and stomach; 3. Threatened abortion due to qi stagnation",3-7.5g,"Yin Deficiency when there are heat signs."
+Sha Shen(Bei),"Nourish yin of lung and stomach, clear heat of lung and stomach.","1. Lung yin deficiency syndromes; 2. Stomach yin deficiency syndromes",4.5-12g,"Wind- cold or weak cold spleen."
+Shan Ci Gu,"Clear heat and remove毒性, resolve phlegm.","1. Reduce swelling and remove toxin; 2. Insect and snake bites.",3-9g,-
+Shan Dou Gen,"Clear heat and remove toxicity, alleviate sore throat and relieve swelling.","1. Swollen and sore throat; 2. Abscess with swelling due to heat- toxicity",3-11.5g,"Pregnancy, diarrhoea caused by spleen qi deficiency."
+Shan Yao,"Tonify qi, nourish yin, and tonify spleen, lung and kidney.","1. Spleen qi deficiency syndromes; 2. Lung qi deficiency syndromes; 3. Kidney deficiency syndromes; 4. For diabetes due to both qi and yin deficiency",10-30g,-
+Shan Zha,"Promote digestion and dissipate food stagnation, activate blood and resolve stasis.","1. Food stagnation; 2. Chest and abdominal pain, dysmenorrhoea due to blood stagnation.",3-15g,"Spleen and stomach deficiency."
+Shan Zhi Zi/Zhi Zi,"Purge Fire and eliminate irritability, cool blood and stop bleeding, clear heat and relieve toxicity, clear and excrete damp- heat.","1. Irritability and restlessness due to exuberant heat at qi system; 2. Excess heat syndrome of heart, liver and stomach; 3. Bleeding due to blood heat; 4. Heat- toxin syndrome; 5. Jaundice and stranguria due to damp- heat.",3-11.5g,"Diarrhoea or cold with deficiency."
+Shan Zhu Yu,"Tonify liver and kidney, astringe essence and stop sweating","1. Insufficiency of liver and kidney; 2. Seminal emission, spermatorrhoea, enuresis, frequent urination; 3. Metrorrhagia and metrostaxis; 4. Profuse sweating and collapse due to deficiency.",5-12g,"Fire symptoms or dampheat and difficult or painful urination."
+She Chuang Zi,"Dry dampness, kill parasites and relieve itching for external application, warm kidney and strengthen yang, dispel cold and dry dampness for internal application.","1. Eczema, scabies, tinea and itching of skin; 2. Syndrome of kidney yang deficiency; 3. Leukorrhagia and arthralgia due to cold- damp.",3-11.5g,"Conditions of internal damp- heat, yin deficiency with heat signs."
+Shen Qu,"Promote digestion and harmonise stomach","Food stagnation",6-15g,"Pregnancy, stomach Fire."
+Sheng Di Huang,"Clear heat and cool blood, stop bleeding, nourish yin.","1. Heat entering nutrient- blood in warm diseases; 2. Bleeding due to blood heat; 3. Syndrome of yin deficiency.",9-30g,"Pregnancy. Spleen qi or yang deficiency especially when there is dampness."
+Sheng Jiang,"Disperse wind- cold, warm the middle energizer to stop vomiting, warm lung to stop cough.","1. Wind- cold exterior syndrome; 2. Stomach cold and vomiting syndrome; 3. Cough due to cold of the lung.",3-10g,"Exterior deficiency with sweating or damp heat conditions."
+Sheng Ma,"Release exterior and cure fever, promote eruption, clear heat and relieve toxicity, ascending yang qi.","1. Fever due to exterior syndrome; 2. Unsmooth eruption of measles that still at the beginning stage; 3. Toxic heat syndromes; 4. Sinking of middle qi.",3-11.5g,"Full- blown measles or yin deficiency, excess in the upper regions and deficiency in the lower part of the body."
+Shi Chang Pu,"Induce resuscitation and refresh mind, resolve dampness and harmonise stomach, calm heart, and induce transqulisation.","1. Block pattern of coma; 2. Retention of dampness in the middle energizer; 3. Insomnia and amnesia.",3-10g,Yin deficiency with heat signs.
+Shi Hu,"Nourish yin of stomach and kidney, clear heat of stomach and descend kidney fire.","1. Stomach yin deficiency syndromes; 2. Kidney yin deficiency syndromes.",6-15g,"Absence of signs of heat and dryness or in the beginning of febrile diseases."
+Shi Jian Chuan,"Transform stasis and dissipate nodules, clear heat and drain dampness","pain and swelling, epigastric and hypochondriac distension and pain.",6-15g,-
+Shu Di Huang,"Tonify blood, nourish yin of liver and kidney, supplement essence.","1. Blood deficiency syndrome; 2. Deficiency of liver- kidney yin; 3. Syndrome of both essence and blood deficiency.",9-15g,"Stagnation of qi or phlegm."
+Suan Zao Ren,"Tonify heart and nourish liver, induce transqulisation, check sweating.","1. Syndrome of unsteadiness of heart- mind; 2. Hyperhidrosis due to deficiency.",3-18g,"Extreme fire in the body or severe diarrhoea."
+Tai Zi Shen,"Tonify qi, nourish yin.","Both qi and yin deficiency of spleen, lung and heart.",9-30g,Should not be used with Li Lu.
+Tao Ren,"Activate blood and resolve stasis, moisten intestine and relax bowel, stop cough and relieve dyspnea.","1. Syndrome of Blood stasis; 2. Lung abscess and intestine abscess; 3. Constipation due to dry intestine.",4.5-10g,Pregnancy
+Teng Li Gen,"Clears heat and removes toxicity, disperses wind and promotes diuresis, invigorates the blood and dissipates nodules","Rheumatic arthralgia, sores and abscesses, traumatic injuries",15-60g,-
+Tian Ma,"Extinguish wind and stop spasm, pacify liver yang, dispel wind and unblock collateral.","1. Syndrome of stirring of liver wind; 2. Syndrome of liver yang hyperactivity; 3. Wind stroke, wind- damp arthralgia",3-11.5g,-
+Ting Li Zi,"Purge lung to relieve dyspnea, induce diuresis to alleviate oedema","1. Cough and dyspnea due to phlegm congestion of lung; 2. Oedema, pleural and peritoneal fluid.",3-10g,-
+Tu Fu Ling,"Clear heat and remove toxicity, excrete dampness.","1. Abscess and sores; 2. Stranguria, leucorrhoea, eczema and pruritus.",15-60g,-
+Tu Si Zi,"Tonify kidney, nourish essence, nourish liver to improve vision, secure essence, reduce urination and stop leukorrhagia, tonify spleen to check diarrhoea, previous abortion.","1. Impotence, seminal emission, sterility, enuresis, frequent urination, leukorrhagia due to kidney deficiency; 2. Deficiency of liver and kidney, dim and poor vision; 3. Deficiency of both spleen and kidney, loose stool and diarrhoea.",6-12g,Pregnancy
+Wang Bu Liu Xing,"Activate blood and regulate menstruation, promote diuresis, promote lactation and dissolve oedema","1. Amenorrhaea; 2. Dysmenorrhea; 3. Lactation; 4. Oedema; 5. Pain.",4.5-11.5g,Pregnancy
+Wei Ling Xian,"Dispel wind- damp, unblock collaterals and alleviate pain.","Arthralgia syndrome due to wind- damp.",6-12g,"Deficiency of either qi or blood."
+Wu Ling Zhi,"Disperses congealed blood in the lower abdomen and uterus and relieves pain; promotes childhood nutrition with cold stagnation and focal abdominal swelling.","Fibroids, ovarian and uterine cysts, tumors, swollen abdomen caused by malnutrition.",3-9g,"Pregnancy. Traditionally not to be used with Ginseng."
+Wu Mei,"Astringe intestines to check diarrhoea, ashinge Lung to check cough, quiet ascaris, promote the generation of fluid.","1. Chronic diarrhoea and dysentery; 2. Chronic cough due to lung deficiency; 3. Abdominal pain due to ascaris; 4. Diabetes due to deficiency heat",6-12g,"Excess and stagnation with internal heat or when there is an external pathogenic influence present."
+Wu Wei Zi,"Astringe lung and intestines, secure essence replenish qi and nourish kidney, promote the generation of fluid to relieve thirst, calm heart and induce tranquillisation.","1. Chronic cough and dyspnoea of deficiency type; 2. Chronic diarrhoea; 3. Seminal emission and spermatorrhoea; 4. Spontaneous sweating, night sweat; 5. Thirst due to fluid injury, diabetes; 6. Palpitations, insomnia, and dream- disturbed sleep",1.5-7.5g,"Internal heat or externally contracted disease."
+Xi Yang Shen,"Tonify qi, nourish yin, clear heat and promote the generation of body fluid.","1. Syndrome of both qi and yin deficiency, diabetes; 2. Both qi and yin deficiency with effluent fire, cough with hemoptysis.",3-12g,"Symptoms of a cold damp stomach."
+Xia Ku Cao,"Clear and purge liver fire, relieve toxicity and dissipate nodulation","1. Up- flaming of liver fire; 2. Phlegm and fire combined, sores and abscesses due to heat toxin.",9-15g,"Weak stomach or spleen associated with coldness."
+Xian He Cao,"Astringe and stop bleeding, check dysentery, tonify deficiency.","1. Bleeding; 2. Diarrhoea and dysentery",6-15g,-
+Xiang Fu,"Soothe liver and regulate qi, regulate menorrhaea and alleviate pain.","1. Liver depression and qi stagnation syndrome; 2. Menoxenia, dysmenorrhaea, breast distending pain.",6-11.5g,-
+Xiao Hui Xiang,"Dissipate cold and relieve pain, regulates qi to harmonise stomach.","Hernia with abdominal pain, dysmenorrhea, congealing cold and qi stagnation in middle energizer.",3-11.5g,"Yin deficiency with heat signs or excess heat."
+Xie Bai,"Activate yang and dissipate nodulation, move qi and relieve stagnation.","1. Chest impediment; 2. Chest and abdominal distension, diarrhoea, and dysentery with tenesmus.",5-10g,-
+Xin Yi,"Disperse wind, relieve stuffy nose.","Wind-Cold exterior syndrome, nasal stuffiness and discharge.",3-11.5g,"Yin deficient with signs of Heat."
+Xu Duan,"Tonify liver and kidney, strengthen tendons and bones, promote blood circulation, continue the physique, and prevent abortion.","1. Deficiency of liver and kidney, weak tendons and bones; 2. Falling, hitting and other injuries, hematoma, swelling and pain, tendons injuries and fracture; 3. Threatened abortion, vaginal bleeding during pregnancy, habitual abortion.",9-15g,"Yin deficiency with signs of heat."
+Xuan Shen,"Clear heat and cool blood, purge fire, remove toxicity, nourish yin for lowering fire.","1. Heat entering nutrient-blood in warm diseases; 2. Swollen and sore throat, sores and abscess, scrofula and subcutaneous nodule; 3. Yin deficiency with body fluid consumption, strain cough and bone-steaming.",9-15g,"Spleen or stomach deficiency or dampness especially when there is diarrhoea."
+Yan Hu Suo,"Activate blood, promote flow of qi, alleviate pain.","Pain due to blood stasis and qi stagnation.",3-12g,Pregnancy
+Ye Jiao Teng/Shou Wu Teng,"Nourish heart and induce tranquillisation, dispel wind and unblock collateral.","1. Insomnia due to restlessness of deficiency, dream- disturbed sleep; 2. Pain of body due to blood deficiency, wind- damp arthralgia; 3. Itching rash of skin.",9-15g,Diarrhoea
+Yi Mu Cao,"Activate blood and regulate menstruation, promote diuresis and dissolve oedema, clear heat and relieve toxicity.","1. Various syndromes caused by blood stasis such as amenorrhoea due to stasis, dysmenorrhoea, and postpartum abdominal stagnant pain; 2. Oedema, dysuria; 3. Sore and abscess.",9-30g,"Pregnancy, blood deficiency, yin deficiency."
+Yi Yi Ren,"Induce diuresis and drain dampness, invigorate spleen to check diarrhoea, treat arthralgia, clear heat, and drain pus","1. Oedema, dysuria and downward flow of damp turbidity to the foot; 2. Diarrhoea due to spleen deficiency; 3. Arthralgia; 4. Pulmonary abscess and intestinal abscess.",9-30g,-
+Yi Zhi/Yi Zhi Ren,"Tonify kidney yang, secure essence and reduce urination, warm spleen yang, check salivation, check diarrhoea.","1. Seminal emission, spermatorrhoea, enuresis and frequent urination due to insecurity of kidney deficiency; 2. Excessive salivation and diarrhoea due to deficiency cold of spleen and kidney.",3-10g,-
+Yin Chen/Yin Chen Hao,"Excrete Dampness and alleviate jaundice, clear Heat and remove toxicity.","1. Jaundice; 2. Eczema and itching",6-30g,"Contraindicated for jaundice with yellowish skin due to accumulation of blood or sallow yellow due to blood deficiency."
+Yin Yang Huo,"Tonify kidney and warm yang, strengthen tendons and bones, dispel winddamp.","1. Deficiency of kidney yang; 2. Wind, cold and damp arthralgia.",3-10g,Pregnancy
+Yu Jin,"Activate blood and alleviate pain, move qi and relieve depression, clear heat and cool blood, promote excretion of bile and remove jaundice.","1. Pain of chest, hypochondria and abdomen due to qi stagnation and blood stasis; 2. Unconsciousness of heat syndrome and epilepsy; 3. Haematemesis, epistaxis, vicarious menstruation, hematuria, blood stranguria; 4. Damp- heat jaundice, gall bladder stones.",3-11.5g,"Pregnancy, absence of signs of stagnant blood or qi."
+Yu Xing Cao,"Clear heat and remove toxicity, cure abscess and discharge pus, clear lung heat, clear heat and remove dampness","1. Sores and abscess due to heattoxicity, cough due to lung heat; 2. Various syndromes of damp- heat;",10-30g,"Cold from deficiency symptoms."
+Yu Zhu,"Nourish yin of lung and stomach, clear heat of lung and stomach.","1. Lung yin deficiency syndromes; 2. Stomach yin deficiency syndrome",6-12g,"Cold damp phlegm in the stomach."
+Yuan Zhi,"Calm heart and induce tranquilsation, dispel phlegm for resuscitation, cure abscess and relieve swelling.","1. Syndrome of unsteadiness of heart- mind; 2. Epilepsy and mania due to phlegm obstruction of heart; 3. Cough with profuse phlegm; 4. Abscess, deep- rooted carbuncle and swollen sores.",3-12g,Yin deficient heat signs.
+Ze Xie,"Induce diuresis and drain dampness, purge heat","1. Oedema and dysuria; 2. Phlegm-fluid retention; 3. Stranguria and diarrhoea",6-12g,"Excretions caused by kidney yang deficiency, such as seminal emission or vaginal discharge, and damp-cold conditions."
+Zhe Bei Mu,"Clear and resolve heat-phlegm, dissipate nodulation and cure abscess","1. Cough due to wind-heat, phlegm-heat; 2. Scrofula, goiter, tumor, sore and abscess.",4.5-10g,"Cold and damp phlegm."
+Zhi Ke/Qiao,"Move qi, soothe chest and middle energizer, relieve distention","1. Food stagnation in gastrointestine; 2. Diarrhoea and dysentery of damp-heat type; 3. Chest impediment, thoracic accumulation, chest and hypochondic pain due to qi stagnation.",3-10g,-
+Zhi Mu,"Clear heat and purge fire (clear the excess heat at qi system and clear the excess heart of lung and stomach, nourishing yin and moisturize dryness.","1. Excess heat syndrome at qi system of warm disease; 2. Cough due to lung heat and dry cough due to yin deficiency; 3. Stomach heat syndrome manifested as thirst due to fluids consumptions; 4. Kidney yin deficiency with hyperactivity of deficiency fire.",6-12g,"Spleen deficiency with loose stools and/or diarrhoea, yin deficiency heat."
+Zhu Ling,"Induce diuresis to alleviate oedema","1. Dysuria, oedema; 2. Diarrhoea.",6-15g,Absence of dampness
+Zi Cao,"Clear heat and cool blood, purge fire, activate blood and resolve stasis, remove toxicity and promote eruption.","1. Heat entering nutrient-blood in warm diseases manifested as dark-purple macular eruption; 2. Measles without adequate eruption; 3 sores and ulcers, eczema, burn due to hot liquid or fire.",5-11.5g,"Diarrhoea due to Deficiency of Spleen or Intestines."
+Zi Hua Di Ding,"Clear heat and remove toxicity, cool blood and relieve swelling","1. Sores and abscess due to heattoxicity; 2. Venomous snake bites.",15-30g,"Deficiency with cold."
+Zi Su Ye,"Disperse wind- cold, promote qi flow and soothe the middle.","1. Wind- Cold exterior syndrome; 2. Stagnation of spleen and stomach qi, fullness sensation of chest and vomit.",5-11.5g,"External diseases where there is already sweating, damp- heat condition."
+Zi Wan,"Moisten lung to resolve phlegm and stop cough.","Cough with phlegm",5-11.5g,Yin deficiency.`;
+        // Set textarea preview
+        document.getElementById("csvTextArea").value = fullDatasetCsv;
+        const rows = parseCSVtoArray(fullDatasetCsv);
+        if (rows.length >= 2) {
+            const newData = loadFromCsvRows(rows);
+            if (newData.length) {
+                currentHerbData = newData;
+                document.getElementById("searchInput").value = "";
+                currentSearchTerm = "";
+                renderTable(currentHerbData, "");
+                document.getElementById("dbStatusIndicator").innerHTML = "✅ KKM Database loaded ✓";
+                setTimeout(() => {
+                    const indicator = document.getElementById("dbStatusIndicator");
+                    if(indicator) indicator.innerHTML = "📚 KKM Formulary 2025 Aktif";
+                }, 2500);
+            } else {
+                alert("Ralat parse data, cuba refresh.");
+            }
+        } else {
+            alert("Gagal memuatkan dataset rasmi.");
+        }
+    }
+    
+    // Event listeners setelah DOM siap
+    document.addEventListener("DOMContentLoaded", () => {
+        // Pastikan button Load Database berfungsi dengan sempurna
+        const loadBtn = document.getElementById("loadSampleBtn");
+        if (loadBtn) {
+            // Clone and replace to avoid multiple listeners
+            const newLoadBtn = loadBtn.cloneNode(true);
+            loadBtn.parentNode.replaceChild(newLoadBtn, loadBtn);
+            newLoadBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                loadSampleCsv();
+            });
+        }
+        
+        // Butang Apply CSV (import)
+        const applyBtn = document.getElementById("applyCsvBtn");
+        if (applyBtn) {
+            applyBtn.addEventListener("click", () => {
+                loadFromTextareaAndRender();
+            });
+        }
+        
+        const resetDefaultBtn = document.getElementById("resetDefaultBtn");
+        if (resetDefaultBtn) {
+            resetDefaultBtn.addEventListener("click", () => {
+                if(confirm("Reset ke data KKM rasmi? (akan menggantikan data semasa)")) {
+                    loadSampleCsv();
+                }
+            });
+        }
+        
+        const searchBtn = document.getElementById("searchBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const searchInput = document.getElementById("searchInput");
+        
+        if (searchBtn) searchBtn.addEventListener("click", performSearch);
+        if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+                document.getElementById("searchInput").value = "";
+                performSearch();
+            });
+        }
+        if (searchInput) {
+            searchInput.addEventListener("keyup", (e) => {
+                if (e.key === "Enter") performSearch();
+            });
+        }
+        
+        // Sediakan state awal: kosong, tapi user perlu klik load
+        currentHerbData = [];
+        renderTable([], "");
+        document.getElementById("dbStatusIndicator").innerHTML = "⚡ Sila klik 'AKTIFKAN PANGKALAN DATA'";
+    });
+</script>
+</body>
+</html>
